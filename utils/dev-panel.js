@@ -820,7 +820,7 @@
 
     window.addEventListener("dragover", function(e) { e.preventDefault(); });
 
-    window.addEventListener("drop", function(e) {
+    function onDrop(e) {
       e.preventDefault();
       dragDepth = 0;
       var files = Array.prototype.filter.call(e.dataTransfer.files, isImageFile);
@@ -891,7 +891,37 @@
       }
 
       next(0);
-    });
+    }
+
+    window.addEventListener("drop", onDrop);
+
+    // CTV: the creative lives in a same-origin iframe that covers the stage, and
+    // drag events over it never reach this window — a dropped file would just
+    // navigate the frame. Listen inside the frame too. The overlay (in this
+    // document) then covers the frame, so the frame sees dragleave right away:
+    // ignore it there and let this window's own dragleave/drop close the overlay.
+    function bindFrame(frame) {
+      var w;
+      try { w = frame.contentWindow; w.document; } catch (_) { return; }
+      if (!w || w.__dpDropBound) return;
+      w.__dpDropBound = true;
+      w.addEventListener("dragenter", function(e) {
+        if (!hasImageFiles(e)) return;
+        dragDepth = 0;
+        dropStatus.textContent = "";
+        dropTitle.textContent = "Drop → Optimize";
+        dropTitle.style.color = "#fff";
+        dropOverlay.style.display = "flex";
+      });
+      w.addEventListener("dragover", function(e) { e.preventDefault(); });
+      w.addEventListener("drop", onDrop);
+    }
+    var ctvFrame = document.getElementById("__ctv-frame");
+    if (ctvFrame) {
+      bindFrame(ctvFrame);
+      // Replay reloads the frame — a new window, so bind again.
+      ctvFrame.addEventListener("load", function() { bindFrame(ctvFrame); });
+    }
   }
 
   // ── CTV state ─────────────────────────────────────────
