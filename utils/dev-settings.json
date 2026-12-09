@@ -1,15 +1,16 @@
 {
-  "RTBH_MODE": "prod",
+  "RTBH_MODE": "dev",
   "INTERSTITIAL_PREVIEW_SIZES": [
     "768x1024",
     "1024x768",
     "720x1280",
     "1280x720",
     "320x480",
-    "480x320"
+    "480x320",
+    "300x250"
   ],
-  "CTV_MINIMIZE_DELAY_MS": 1000,
+  "CTV_MINIMIZE_DELAY_MS": 1500,
   "CURRENT_PROJECT": {
-    "type": "interstitial"
+    "type": "ctv"
   }
 }

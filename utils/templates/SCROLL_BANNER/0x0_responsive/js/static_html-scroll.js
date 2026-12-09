@@ -22,7 +22,7 @@ window.RtbhInPageAd = function (config) {
 
   // Animation visibility thresholds (0-100)
   var animationStartThreshold = config.animationStartThreshold || 100;
-  var animationEndThreshold = config.animationEndThreshold || -50;
+  var animationEndThreshold = config.animationEndThreshold || -1000;
 
   var settings = {
     isEligibleForClipFeature: false,
@@ -277,7 +277,7 @@ function applyConfigStyles(config) {
     // Get configuration
     var configs = window.creativeConfig;
     var settings = window.creativeSettings || {
-      viewportScrollOffsetRatio: 0.5,
+      viewportScrollOffsetRatio: 0.2,
       feature: {
         enableClip: false,
         enableViewportScroll: true,

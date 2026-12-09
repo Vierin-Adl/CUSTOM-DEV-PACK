@@ -10,9 +10,7 @@
         "300x250",
         "970x250",
         "970x90",
-        "728x90",
-        "320x100",
-        "320x50"
+        "728x90"
       ]
     }
   ],
@@ -30,5 +28,11 @@
   "BANNER_SPECIAL_OFFER_ID": "",
   "BANNER_SPECIAL_OFFER_ID_2": "",
   "BANNER_SPECIAL_OFFER_ID_3": "",
+  "BANNER_SPECIAL_OFFER_ID_4": "",
+  "BANNER_SPECIAL_OFFER_ID_5": "",
+  "BANNER_SPECIAL_OFFER_ID_6": "",
+  "BANNER_SPECIAL_OFFER_ID_7": "",
+  "BANNER_SPECIAL_OFFER_ID_8": "",
+  "BANNER_SPECIAL_OFFER_ID_9": "",
   "CREATIVE_SOURCE": "default"
 }

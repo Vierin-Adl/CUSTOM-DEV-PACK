@@ -47,44 +47,6 @@ function extraInit() {
   );
 }
 
-// auto change active class in buttons
-function changeBtn() {
-  const btns = document.querySelectorAll(".banner__btn");
-  const banner = document.querySelector('[data-area="banner"]');
-  if (btns.length === 0) return;
-
-  let index = 0;
-  let interval;
-
-  const setActive = (i) => {
-    btns.forEach((btn) => btn.classList.remove("active"));
-    btns[i].classList.add("active");
-  };
-
-  const startInterval = () => {
-    clearInterval(interval);
-    interval = setInterval(() => {
-      index = (index + 1) % btns.length;
-      setActive(index);
-    }, 1500);
-  };
-
-  setActive(index);
-  startInterval();
-
-  if (banner) {
-    banner.addEventListener("mouseenter", () => {
-      clearInterval(interval);
-      btns.forEach((btn) => btn.classList.remove("active"));
-    });
-
-    banner.addEventListener("mouseleave", () => {
-      setActive(index);
-      startInterval();
-    });
-  }
-}
-
 function hasSizeClass(className) {
   var target = document.querySelector('[data-area="banner"]');
   return target?.classList.contains(className);

@@ -22,6 +22,8 @@ const DEV_SETTINGS_PATH = path.join(__dirname, "dev-settings.json");
 // One entry per type offered in the dev panel's TYPE dropdown. The type name is
 // also the template folder (upper-cased): utils/templates/<TYPE>/<folder>/.
 //
+//   label         optional text shown in the dev panel dropdown (default: the type key)
+//   templateGroup optional template parent dir under utils/templates/ (default: TYPE upper-cased)
 //   folder        working dir created by START — also the folder you upload to
 //                 Adturbo, so it must match what the ad server expects
 //   entry         where START / "/" send the browser
@@ -38,7 +40,7 @@ const TYPES = {
   // CTV SIMID/VPAID creative. No fixed sizes (16:9 fullscreen, vmin/% layout),
   // no rtbh_enabler — it is driven by the video player, so it renders inside
   // the mock player at /ctv-preview instead of being opened directly.
-  ctv:           { folder: "ctv_simid",      entry: "/ctv-preview",     scss: "css/style.scss", sizes: false, rtbhEnabler: false, weightLimitMb: 3 },
+  ctv:           { label: "ctv/isva", templateGroup: "CTV_ISVA", folder: "ctv_simid", entry: "/ctv-preview",     scss: "css/style.scss", sizes: false, rtbhEnabler: false, weightLimitMb: 3 },
 };
 const DEFAULT_TYPE = "custom";
 
@@ -51,7 +53,7 @@ function workDirFor(type) {
 }
 
 function templateDirFor(type) {
-  return path.join(TEMPLATES_DIR, String(type).toUpperCase(), typeCfg(type).folder);
+  return path.join(TEMPLATES_DIR, typeCfg(type).templateGroup || String(type).toUpperCase(), typeCfg(type).folder);
 }
 
 // Active project = the type in dev-settings.json whose working dir exists.
@@ -605,6 +607,7 @@ const server = http.createServer((req, res) => {
       project,
       // The panel renders itself from this — no type list duplicated client-side.
       types: Object.keys(TYPES),
+      typeLabels: Object.fromEntries(Object.keys(TYPES).map(t => [t, TYPES[t].label || t])),
       config: cfg && {
         folder: cfg.folder,
         entry: cfg.entry,
@@ -847,6 +850,35 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   const ct  = MIME[ext] || "application/octet-stream";
+  // Media needs HTTP Range support — browsers seek (and Safari plays at all)
+  // via partial requests; without it video.currentTime = x silently fails.
+  if (ext === ".mp4" || ext === ".webm" || ext === ".mov") {
+    const size = fs.statSync(filePath).size;
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    trackFile(urlPath, filePath);
+    if (m && (m[1] || m[2])) {
+      let start = m[1] ? parseInt(m[1], 10) : Math.max(size - parseInt(m[2], 10), 0);
+      let end   = m[1] && m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+      if (start > end || start >= size) {
+        res.writeHead(416, { "Content-Range": `bytes */${size}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        "Content-Type": ct, "Accept-Ranges": "bytes",
+        "Content-Range": `bytes ${start}-${end}/${size}`,
+        "Content-Length": end - start + 1,
+      });
+      if (req.method === "HEAD") return res.end();
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+    } else {
+      res.writeHead(200, { "Content-Type": ct, "Accept-Ranges": "bytes", "Content-Length": size });
+      if (req.method === "HEAD") return res.end();
+      fs.createReadStream(filePath).pipe(res);
+    }
+    return;
+  }
+
   res.writeHead(200, { "Content-Type": ct });
   if (ext === ".html") {
     trackedFiles.clear();

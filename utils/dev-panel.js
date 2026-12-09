@@ -8,6 +8,7 @@
   // Types come from the server's TYPES registry (/api/status) so the dropdown
   // can never drift from what utils/templates/ actually holds. The list below is
   // only a fallback for when the status call fails.
+  var TYPE_LABELS = {};
   var BANNER_TYPES = ["custom", "scroll_banner", "commerce_ads", "interstitial", "ctv"];
 
   var RTBH_MODE = "dev";
@@ -565,7 +566,7 @@
     var typeSelect = document.createElement("select");
     BANNER_TYPES.forEach(function (t) {
       var opt = document.createElement("option");
-      opt.value = t; opt.textContent = t;
+      opt.value = t; opt.textContent = TYPE_LABELS[t] || t;
       typeSelect.appendChild(opt);
     });
     var savedType = localStorage.getItem("__dp_type");
@@ -1072,7 +1073,7 @@
       var statusRow = mkRow();
       var dot = document.createElement("span"); dot.className = "__status-dot __on";
       var txt = document.createElement("span"); txt.className = "__status-text __on";
-      txt.textContent = "ctv";
+      txt.textContent = TYPE_LABELS.ctv || "ctv";
       statusRow.appendChild(dot); statusRow.appendChild(txt);
       panel.appendChild(statusRow);
 
@@ -1210,6 +1211,7 @@
     .then(function (r) { return r.json(); })
     .then(function (status) {
       if (status.types && status.types.length) BANNER_TYPES = status.types;
+      TYPE_LABELS = status.typeLabels || {};
       TYPE_CONFIG = status.config || {};
       if (TYPE_CONFIG.weightLimitMb > 0) WEIGHT_LIMIT_MB = TYPE_CONFIG.weightLimitMb;
       if (status.state === "working") {

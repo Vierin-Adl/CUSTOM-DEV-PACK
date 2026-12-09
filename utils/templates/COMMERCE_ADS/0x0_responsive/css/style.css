@@ -39,58 +39,145 @@
 }
 
 .b300x600 .bg {
-  background-image: url("../images/banner__bg-300x600.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/300x600.jpg");
+}
+.b300x600 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/300x600_1.png");
 }
 
 .b320x480 .bg {
-  background-image: url("../images/banner__bg-320x480.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/320x480.jpg");
+}
+.b320x480 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/320x480_1.png");
 }
 
 .b160x600 .bg {
-  background-image: url("../images/banner__bg-160x600.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/160x600.jpg");
+}
+.b160x600 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/160x600_1.png");
 }
 
 .b336x280 .bg {
-  background-image: url("../images/banner__bg-336x280.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/336x280.jpg");
+}
+.b336x280 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/336x280_1.png");
 }
 
 .b300x250 .bg {
-  background-image: url("../images/banner__bg-300x250.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/300x250.jpg");
+}
+.b300x250 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/300x250_1.png");
 }
 
 .b970x250 .bg {
-  background-image: url("../images/banner__bg-970x250.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/970x250.jpg");
+}
+.b970x250 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/970x250_1.png");
 }
 
 .b970x90 .bg {
-  background-image: url("../images/banner__bg-970x90.webp");
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/bg/970x90.jpg");
+}
+.b970x90 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/970x90_1.png");
 }
 
 .b728x90 .bg {
-  background-image: url("../images/banner__bg-728x90.webp");
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-.banner__wrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.clickholder {
   position: absolute;
   inset: 0;
+  background-image: url("../images/bg/728x90.jpg");
+}
+.b728x90 .overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  z-index: 99;
+  pointer-events: none;
+  background-image: url("../images/overlay/728x90_1.png");
 }
 
-.clickholder * {
+.banner__btn {
   position: absolute;
-  background-size: contain;
-  background-repeat: no-repeat;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  pointer-events: all;
+  transition: background-color 0.2s ease-in-out;
+}
+.banner__btn-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.banner__btn--1 .banner__btn-logo {
+  background-image: url("../images/logo-1.png");
+}
+.banner__btn--2 .banner__btn-logo {
+  background-image: url("../images/logo-2.png");
+}
+.banner__btn--3 .banner__btn-logo {
+  background-image: url("../images/logo-3.png");
+}
+.banner__btn.active, .banner__btn:hover {
+  background: red;
+}
+
+.logo {
+  position: absolute;
+  background-image: url("../images/logo.png");
 }/*# sourceMappingURL=style.css.map */

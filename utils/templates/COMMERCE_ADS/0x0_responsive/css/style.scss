@@ -27,7 +27,7 @@ $sizes: (
     .bg {
       position: absolute;
       inset: 0;
-      background-image: url("../images/bg/#{$size}.webp");
+      background-image: url("../images/bg/#{$size}.jpg");
     }
 
     .overlay {
@@ -57,15 +57,15 @@ $sizes: (
   }
 
   &--1 .banner__btn-logo {
-    background-image: url("../images/logo-1.webp");
+    background-image: url("../images/logo-1.png");
   }
 
   &--2 .banner__btn-logo {
-    background-image: url("../images/logo-2.webp");
+    background-image: url("../images/logo-2.png");
   }
 
   &--3 .banner__btn-logo {
-    background-image: url("../images/logo-3.webp");
+    background-image: url("../images/logo-3.png");
   }
 
   &.active,
@@ -76,7 +76,7 @@ $sizes: (
 
 .logo {
   position: absolute;
-  background-image: url("../images/logo.webp");
+  background-image: url("../images/logo.png");
 }
 
 .b300x600 {
