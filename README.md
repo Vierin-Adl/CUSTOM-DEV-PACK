@@ -41,7 +41,7 @@ is also the folder you upload to Adturbo, so it matches what the ad server expec
 | Type                                                 | Folder            | Opens              |
 | ---------------------------------------------------- | ----------------- | ------------------ |
 | custom / scroll_banner / commerce_ads / interstitial | `0x0_responsive/` | `/0x0_responsive/` |
-| ctv                                                  | `ctv_simid/`      | `/ctv-preview`     |
+| ctv/isva                                             | `ctv_simid/`      | `/ctv-preview`     |
 
 ---
 
@@ -75,7 +75,7 @@ The SIZE dropdown lets you preview the two default orientations (`768x1024` port
 
 ### `ctv`
 
-Interactive CTV creative (SIMID / VPAID), developed in `ctv_simid/`.
+Shown as `ctv/isva` in the TYPE dropdown. Interactive CTV creative (SIMID / VPAID), developed in `ctv_simid/`.
 
 Opening `/ctv_simid/` directly redirects to `/ctv-preview`.
 
